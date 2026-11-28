@@ -6,6 +6,7 @@
 - He does non-notifiable work himself under Minor Works Certificates, such as like-for-like light swaps.
 - **Notifiable work in Wales** (new circuits or additions in kitchens, bathrooms and outdoors) goes to registered partners. On the site, call this "installed and certified with our registered partner". Never suggest that a partner can sign off work after it's done.
 - Contact email (placeholder until the domain is live): hello@lumenandglow.co.uk
+- **Service area:** previews are available worldwide (done online). Installation covers **South Wales** only: Cardiff, Newport, Swansea, Bridgend, the Valleys and surrounding areas. Keep the site consistent with this (hero line, "Where we work", FAQ, footer, title and meta description).
 - Domain plan: lumenandglow.co.uk, hosted on Cloudflare Pages.
 
 ## Pricing (must stay honest: UK DMCC Act / CMA rules)
@@ -54,8 +55,9 @@
 8. Prices
 9. What we light, and why us
 10. Photo tips
-11. FAQ
-12. Final call to action, footer (with affiliate disclosure), and a sticky mobile bar
+11. Where we work: previews worldwide, installation in South Wales
+12. FAQ
+13. Final call to action, footer (with affiliate disclosure), and a sticky mobile bar
 
 ## Affiliates
 - In the shop script, `const AMAZON_TAG='';` is empty. Add his Amazon Associates tag once he's approved.
