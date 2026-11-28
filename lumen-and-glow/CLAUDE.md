@@ -35,6 +35,9 @@
 ## Files
 - `website/index.html`: the live single-page site. It's self-contained: the logo and favicon are embedded as base64, and the room scenes are inline SVG.
 - `website/*.png`: the logo and favicon used by the site.
+- `website/img/`: inspiration photos (Pexels only), loaded by `index.html`. Upload this folder alongside `index.html` when deploying. Every photo's source is listed in `PHOTO-CREDITS.md`. Only use Unsplash or Pexels photos, with no people, and never present them as customer work.
+- Hero intro: four gold-chain pendants (three on phones) drop in, switch on and sway gently. It's all CSS in `index.html` (search for `hanging pendants`). It stays still for visitors with "reduce motion" on.
+- Note: the photos and pendant intro were added straight to `index.html`, so rebuilding from `source/` with `build.py` would remove them. Edit `index.html` directly from now on.
 - `source/template3.html`: the editable template with placeholders `__LOGO__`, `__FAV__`, `__SCENE__` and `__CARD1__`–`__CARD3__`.
 - `source/room.py`: generates the SVG room scenes (day/evening/night × warm/bright/statement styles) and the hero cards.
 - `source/build.py`: run it from inside `source/` with `logo-light-t.png` and `favicon.png` copied alongside. It writes `index.html`. Either way works: edit the template and rebuild, or simply edit `index.html` directly.
