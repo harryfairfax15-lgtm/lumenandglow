@@ -13,7 +13,7 @@
    IDEA: a white room warmed by the moment the lights go on
    PICTURE: the hanging & turning from grey to gold, then a room the visitor lights
    COLOUR and TYPE: white and soft ivory, light champagne gold, deeper gold for text; Inter
-   LAYOUT: airy white hero, interactive room, price bundles, flat bands, sticky phone CTA */
+   LAYOUT: airy white hero, interactive room, two price paths and fitting prices, flat bands, sticky phone CTA */
 :root{color-scheme:light;
  --bg:#FFFFFF;--ivory:#FBF8F2;--panel:#FFFFFF;--ink:#24211D;--muted:#6E675D;--line:#ECE5D8;
  --gold:#EBCB86;--gold2:#F6E3B4;--goldtext:#A97C2A;--goldsoft:#FDF5E3}
@@ -123,12 +123,30 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 /* prices */
 .head{max-width:680px;margin-bottom:40px}.head p{margin-top:14px}
 .sale{display:inline-block;background:var(--gold2);color:#3A2E16;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:14px}
-.bundles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bundles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:14px}
 .bundle{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative}
 .bundle.free{background:var(--goldsoft);border-color:var(--gold2)}
 .bundle.best{border:2px solid var(--gold);box-shadow:0 24px 50px -30px rgba(201,155,62,.7)}
 .bundle .flag{position:absolute;top:-13px;left:24px;background:var(--gold);color:#2A2112;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
 .bundle h3{font-size:18px}
+.amt.sm{font-size:34px;margin-top:20px}
+.paths{display:inline-flex;gap:4px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:999px;margin-bottom:22px}
+.path{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:500 16px Inter,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.path:hover{color:var(--ink)}
+.path[aria-selected=true]{background:var(--gold);color:#2A2112;box-shadow:0 8px 20px -12px rgba(201,155,62,.8)}
+.pintro{color:var(--muted);margin:0 0 26px;max-width:62ch}
+.panel[hidden]{display:none}
+.bundle .per b{display:block;width:100%}
+.fithead{margin:64px 0 18px}.fithead h3{font-size:26px;font-weight:400}.fithead p{color:var(--muted);margin-top:6px}
+.fit{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:16px}
+.fit th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:14px 22px;background:var(--goldsoft);border-bottom:1px solid var(--gold2)}
+.fit th:last-child,.fit td:last-child{text-align:right}
+.fit td{padding:16px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+.fit tr:last-child td{border-bottom:0}
+.fit td:last-child{color:var(--goldtext);font-weight:500;white-space:nowrap}
+.fit td.q{white-space:normal;max-width:300px;font-size:15px}
+@media(max-width:560px){.paths{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:20px}.path{padding:0 8px;font-size:14px;border-radius:16px}
+ .fit thead{display:none}.fit td{display:block;text-align:left!important;padding:0 18px}.fit td:first-child{padding-top:14px;padding-bottom:2px;font-weight:500;border-bottom:0}.fit td:last-child{padding-bottom:14px;border-bottom:1px solid var(--line)}.fit tr:last-child td:last-child{border-bottom:0}.fit td.q{max-width:none}}
 .amt{font-size:44px;font-weight:300;line-height:1;margin:14px 0 6px;color:var(--ink)}
 .after-price{font-size:14px;color:var(--muted);min-height:22px}
 .per{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 20px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -214,6 +232,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
 @media(max-width:1100px){.hero>.pendants{--k:.72;--kw:.85}}
 @media(max-width:700px){.hero>.pendants{--kw:.62}.pd,.cup{left:var(--xm,var(--x))}.pd{--L:var(--lm)}.pd.dt,.cup.dt{display:none}}
 /* service area */
+.motto{font-size:clamp(18px,1.8vw,21px);font-weight:500;color:var(--goldtext);margin:-6px auto 22px;letter-spacing:-.005em}
 .area{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:16px;font-size:14px;color:var(--muted)}
 .area .sep{color:var(--gold)}
 @media(max-width:560px){.area{flex-direction:column;align-items:center}.area .sep{display:none}}
@@ -241,7 +260,6 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
 </style>
 </head>
 <body>
-<div class="offer">Launch sale: up to 12% off preview bundles for our first 50 customers · Your first preview is free</div>
 <nav><div class="wrap">
   <a class="brand" href="#top">Lumen <b>&amp;</b> Glow</a>
   <div class="links"><a href="#how">How it works</a><a href="#shop">Shop lights</a><a href="#quiz">Style quiz</a><a href="#prices">Prices</a><a href="#faq">FAQs</a></div>
@@ -288,8 +306,9 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
 <path d="M181 108 Q181 86 205 86 Q229 86 229 108 Z" fill="url(#brassG)"/><rect x="179" y="106" width="52" height="3" rx="1.5" fill="url(#brassG)"/><ellipse cx="205" cy="110" rx="22" ry="3.2" fill="#FFF3D6"/>
 <rect x="12" y="12" width="118" height="24" rx="12" fill="#EBCB86"/><text x="71" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#2A2112">Your preview</text></svg></div><figcaption><b>Your preview</b>Fitted, switched on, in your room</figcaption></figure>
   </div>
+  <p class="motto">See it first. Then we fit it.</p>
   <div class="ctas">
-    <a class="btn gold" href="mailto:hello@lumenandglow.co.uk?subject=Free%20light%20preview">Send my photos, first one free</a>
+    <a class="btn gold" href="mailto:hello@lumenandglow.co.uk?subject=Free%20light%20preview">Get my free preview</a>
     <a class="btn line" href="#shop">Browse lights</a>
   </div>
   <p class="area"><span>📍 Installations across South Wales</span><span class="sep" aria-hidden="true">·</span><span>🌍 Previews available worldwide</span></p>
@@ -419,16 +438,41 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
 </div></section>
 
 <section class="band ivory" id="prices"><div class="wrap">
-  <div class="head"><span class="sale">Launch sale · first 50 customers</span><h2>Preview bundles</h2><p class="lead">Each preview is one realistic image of your room: a new lighting style, or a light you've found online. The more you get, the less each one costs.</p></div>
-  <div class="bundles">
-    <div class="bundle free"><h3>1 preview</h3><p class="amt">Free</p><p class="after-price">No card, no obligation</p><div class="per"><span>Back within 48 hours</span></div><a class="btn gold" href="mailto:hello@lumenandglow.co.uk?subject=Free%20lighting%20preview">Get my free preview</a></div>
-    <div class="bundle"><h3>2 previews</h3><p class="amt">£7.99</p><p class="after-price">&nbsp;</p><div class="per"><span>£4.00 per preview</span></div><a class="btn line" href="mailto:hello@lumenandglow.co.uk?subject=2%20previews%20(%C2%A37.99)">Choose 2</a></div>
-    <div class="bundle"><h3>3 previews</h3><p class="amt">£10.99</p><p class="after-price">&nbsp;</p><div class="per"><span>£3.66 per preview</span><b>Save 8%</b></div><a class="btn line" href="mailto:hello@lumenandglow.co.uk?subject=3%20previews%20(%C2%A310.99)">Choose 3</a></div>
-    <div class="bundle"><h3>8 previews</h3><p class="amt">£19.49</p><p class="after-price">£21.99 after the launch sale</p><div class="per"><span>£2.44 per preview</span><b>Save 39%</b></div><a class="btn line" href="mailto:hello@lumenandglow.co.uk?subject=8%20previews%20(%C2%A319.49)">Choose 8</a></div>
-    <div class="bundle"><h3>15 previews</h3><p class="amt">£27.99</p><p class="after-price">£31.99 after the launch sale</p><div class="per"><span>£1.87 per preview</span><b>Save 53%</b></div><a class="btn line" href="mailto:hello@lumenandglow.co.uk?subject=15%20previews%20(%C2%A327.99)">Choose 15</a></div>
-    <div class="bundle best"><span class="flag">Best value</span><h3>30 previews</h3><p class="amt">£45.99</p><p class="after-price">£51.99 after the launch sale</p><div class="per"><span>£1.53 per preview</span><b>Save 62%</b></div><a class="btn gold" href="mailto:hello@lumenandglow.co.uk?subject=30%20previews%20(%C2%A345.99)">Choose 30</a></div>
+  <div class="head"><h2>Prices</h2><p class="lead">Every preview is one realistic image of your room: a new lighting style, or a light you've found online. Pick the option that fits where you live.</p></div>
+  <div class="paths" role="tablist" aria-label="Where are you?">
+    <button class="path" role="tab" id="tab-sw" aria-controls="panel-sw" aria-selected="true">📍 I'm in South Wales</button>
+    <button class="path" role="tab" id="tab-ww" aria-controls="panel-ww" aria-selected="false" tabindex="-1">🌍 I'm anywhere else</button>
   </div>
-  <p class="small">Savings are compared with the 2-preview price of £4.00 each. Launch prices apply to our first 50 customers, then bundles move to the standard price shown. Previews are available worldwide; installation covers South Wales.</p>
+  <div class="panel" role="tabpanel" id="panel-sw" aria-labelledby="tab-sw">
+    <p class="pintro">See it in your room, then we fit it. Your previews end up free when you book the fitting.</p>
+    <div class="bundles">
+      <div class="bundle free"><h3>First preview</h3><p class="amt">Free</p><p class="after-price">No card, no obligation</p><div class="per"><span>Back within 48 hours</span></div><a class="btn gold" href="mailto:hello@lumenandglow.co.uk?subject=Free%20lighting%20preview">Get my free preview</a></div>
+      <div class="bundle best"><span class="flag">Refunded when we fit</span><h3>Design &amp; Fit pack</h3><p class="amt">£9</p><p class="after-price">Up to 5 previews</p><div class="per"><span>Compare lights and styles in your room</span><b>Fully refunded when you book the fitting</b></div><a class="btn gold" href="mailto:hello@lumenandglow.co.uk?subject=Design%20%26%20Fit%20pack%20(%C2%A39)">Choose Design &amp; Fit</a></div>
+      <div class="bundle"><h3>Then we fit it</h3><p class="amt sm">From £35</p><p class="after-price">Fitted by a qualified electrician</p><div class="per"><span>Tested and certified</span></div><a class="btn line" href="#fitting">See fitting prices</a></div>
+    </div>
+  </div>
+  <div class="panel" role="tabpanel" id="panel-ww" aria-labelledby="tab-ww">
+    <p class="pintro">Previews are done online, so they work wherever you live. Use yours to show your own electrician exactly what you want.</p>
+    <div class="bundles">
+      <div class="bundle free"><h3>1 preview</h3><p class="amt">Free</p><p class="after-price">No card, no obligation</p><div class="per"><span>Back within 48 hours</span></div><a class="btn gold" href="mailto:hello@lumenandglow.co.uk?subject=Free%20lighting%20preview">Get my free preview</a></div>
+      <div class="bundle"><h3>3 previews</h3><p class="amt">£5</p><p class="after-price">&nbsp;</p><div class="per"><span>£1.67 per preview</span></div><a class="btn line" href="mailto:hello@lumenandglow.co.uk?subject=3%20previews%20(%C2%A35)">Choose 3</a></div>
+      <div class="bundle best"><span class="flag">Best value</span><h3>10 previews</h3><p class="amt">£12</p><p class="after-price">&nbsp;</p><div class="per"><span>£1.20 per preview</span></div><a class="btn gold" href="mailto:hello@lumenandglow.co.uk?subject=10%20previews%20(%C2%A312)">Choose 10</a></div>
+    </div>
+  </div>
+  <p class="small">Prices are in pounds (GBP). Previews are available worldwide; fitting covers South Wales only.</p>
+
+  <div class="fithead" id="fitting"><h3>Fitting prices</h3><p>South Wales only. You buy the light; these prices are for fitting it.</p></div>
+  <table class="fit">
+    <thead><tr><th scope="col">Job</th><th scope="col">Price</th></tr></thead>
+    <tbody>
+      <tr><td>Ceiling light or pendant swap</td><td>from £60</td></tr>
+      <tr><td>Chandelier or statement light</td><td>from £90</td></tr>
+      <tr><td>Replacing existing spotlights</td><td>from £35 per light</td></tr>
+      <tr><td>LED strip lighting</td><td>from £120</td></tr>
+      <tr><td>New circuits, kitchens, bathrooms and outdoors</td><td class="q">Quote — fitted and certified with our registered partner</td></tr>
+    </tbody>
+  </table>
+  <p class="small">"From" prices are for straightforward jobs where the wiring is already in place. We confirm a fixed price with you before any work starts.</p>
 </div></section>
 
 
@@ -453,7 +497,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   <div class="why" style="margin-top:48px">
     <div><h3>See it first</h3><p>A free preview of your own room before you commit to anything.</p></div>
     <div><h3>Qualified electrician</h3><p>Not a salesperson. All work tested and certified.</p></div>
-    <div><h3>Fixed prices</h3><p>A firm installation quote after a quick site visit, never from a photo alone.</p></div>
+    <div><h3>Clear prices</h3><p>"From" prices up front, and a fixed price confirmed before any work starts.</p></div>
     <div><h3>Local</h3><p>Installing across South Wales, and easy to reach.</p></div>
   </div>
 </div></section>
@@ -485,12 +529,12 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
 <section class="band" id="faq"><div class="wrap" style="max-width:820px">
   <h2 style="margin-bottom:18px">Questions</h2>
   <details><summary>Is the first preview really free?</summary><p>Yes. Your first preview is free, with no card details and no obligation to book.</p></details>
-  <details><summary>What counts as one preview?</summary><p>One realistic image of your room with one light fitted, or one lighting style. Comparing three lights? That's three previews. Bundles can mix both.</p></details>
+  <details><summary>What counts as one preview?</summary><p>One realistic image of your room with one light fitted, or one lighting style. Comparing three lights? That's three previews. Packs can mix both.</p></details>
   <details><summary>Can I see a light I've found online?</summary><p>Yes. Send the link or a screenshot with a photo of your room. Previews are visual guides, so the real product may look slightly different, and we'll tell you if it doesn't suit your ceiling height or space.</p></details>
   <details><summary>How accurate are the previews?</summary><p>They're realistic visual guides made with AI from your own photo. Exact fittings and positions are confirmed at the site visit.</p></details>
-  <details><summary>How long does the launch sale last?</summary><p>Launch prices are for our first 50 customers. After that, bundles move to the standard prices shown.</p></details>
-  <details><summary>I'm not local. Can I still get previews?</summary><p>Yes. Previews are done online, so they work anywhere in the world. Just email your photos, wherever you are.</p></details>
-  <details><summary>Do you install outside South Wales?</summary><p>Not at the moment. We install across South Wales, including Cardiff, Newport, Swansea, Bridgend and the Valleys. If you're further afield, you're still very welcome to a preview: use it to show your own electrician exactly what you want. Not sure if you're in our area? Email us your postcode and we'll let you know.</p></details>
+  <details><summary>How does the £9 Design &amp; Fit refund work?</summary><p>If you're in South Wales, the Design &amp; Fit pack gives you up to 5 previews for £9, so you can compare lights and styles in your room. When you book the fitting with us, we refund the £9 in full, so your previews end up free. If you decide not to go ahead, the £9 simply covers the previews. Your first preview is always free.</p></details>
+  <details><summary>I'm not local. Can I still get previews?</summary><p>Yes. Previews are done online, so they work anywhere in the world. Your first preview is free, then it's 3 for £5 or 10 for £12.</p></details>
+  <details><summary>Do you install outside South Wales?</summary><p>Not at the moment: installs are South Wales only, including Cardiff, Newport, Swansea, Bridgend and the Valleys. If you're further afield, you're still very welcome to a preview: use it to show your own electrician exactly what you want. Not sure if you're in our area? Email us your postcode and we'll let you know.</p></details>
   <details><summary>Is the work certified?</summary><p>Yes. Every job is tested and certified. Kitchen, garden and other notifiable work is installed and certified with our registered partner.</p></details>
 </div></section>
 
@@ -563,6 +607,10 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
   const root=document.documentElement;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(()=>setTimeout(()=>root.classList.add('on'),calm?80:2500));
+  const tabs=[...document.querySelectorAll('.path')];
+  const pick=(b,focus)=>{for(const x of tabs){const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on}if(focus)b.focus()};
+  tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true)}})});
+  if(tabs.length)pick(tabs[0]);
   const pend=document.getElementById('pendants');
   if(pend&&'IntersectionObserver' in window)new IntersectionObserver(es=>pend.classList.toggle('paused',!es[0].isIntersecting)).observe(pend);
   const room=document.getElementById('room'),cut=document.getElementById('cut');
